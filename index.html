@@ -1,87 +1,138 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#b30000"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0b0e"><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png"><title>Dhouiher Tv</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.8/dist/hls.min.js"></script>
 <style>
+:root{--bg:#0b0b0e;--s:#15151b;--s2:#1e1e26;--ln:#272731;--red:#e0323c;--red2:#a3121b;--tx:#f4f4f6;--mu:#9a9aa8;--nav:64px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:Tajawal,sans-serif;background:#0a0a0a;color:#fff;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
-header{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#d32f2f,#8e0000);padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:20px}
-header button{background:rgba(255,255,255,.18);border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:18px}
-main{max-width:760px;margin:0 auto;padding:20px 14px 40px}
-.card{display:flex;justify-content:space-between;align-items:center;background:#161616;border:1px solid #2a2a2a;border-right:6px solid #b30000;border-radius:14px;padding:20px;margin:12px 0;font-size:18px;font-weight:700;width:100%;color:#fff;text-align:right}
-.card:active{background:#8e0000}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
-.it{background:#161616;border:2px solid #4a0a0a;border-radius:14px;padding:12px 8px;text-align:center;color:#fff;font:700 14px Tajawal;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.it img{width:56px;height:56px;object-fit:contain;border-radius:8px;background:#222}
-.ph{width:56px;height:56px;border-radius:8px;background:#8e0000;display:grid;place-items:center;font-size:24px}
-.it:active{background:#8e0000}
-h2{font-size:18px;margin:6px 0 14px;border-bottom:2px solid #b30000;padding-bottom:8px}
-#pl{position:fixed;inset:0;background:#000;z-index:20;display:flex;flex-direction:column}
-#pl[hidden]{display:none}
-#pl .bar{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:#111;font-weight:700}
-#pl .bar button{background:#b30000;border:0;color:#fff;border-radius:8px;padding:8px 14px;font:700 14px Tajawal}
-video{width:100%;flex:1;background:#000;min-height:0}
-#eps{max-height:30vh;overflow:auto;background:#111;padding:8px}
-#eps button{display:block;width:100%;text-align:right;background:#1c1c1c;color:#fff;border:0;border-radius:8px;padding:12px;margin:4px 0;font:700 14px Tajawal}
-#eps button.on{background:#b30000}
-.adm label{display:block;margin:10px 0 4px;font-size:13px;color:#bbb}
-.adm input,.adm select,.adm textarea{width:100%;background:#1a1a1a;color:#fff;border:1px solid #333;border-radius:8px;padding:10px;font:14px Tajawal}
-.adm textarea{min-height:80px;direction:ltr}
-.btn{background:#b30000;color:#fff;border:0;border-radius:10px;padding:12px 16px;font:700 15px Tajawal;margin:10px 6px 0 0}
-.btn.g{background:#333}
-.row{display:flex;justify-content:space-between;align-items:center;background:#161616;border-radius:10px;padding:10px 12px;margin:6px 0;font-size:14px}
-.row button{background:none;border:0;color:#ff6666;font-size:18px}
-.box{background:#111;border:1px solid #2a2a2a;border-radius:14px;padding:14px;margin:14px 0}
-.hint{color:#999;font-size:13px;margin-top:8px;line-height:1.7}
+body{font-family:Tajawal,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 12px)}
+button{font-family:inherit;cursor:pointer;color:inherit}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sp{position:fixed;inset:0;background:var(--bg);z-index:50;display:grid;place-items:center;transition:opacity .4s}
+#sp b{display:flex;flex-direction:column;align-items:center;gap:14px;font-size:26px;font-weight:800}
+#sp i{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red2));display:grid;place-items:center}
+#sp i:after{content:"";border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff;margin-right:-5px;transform:scaleX(-1)}
+header{position:sticky;top:0;z-index:10;background:rgba(11,11,14,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln);padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.hb{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:900px;margin:0 auto}
+.lg{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px}
+.lg i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red2));display:grid;place-items:center}
+.lg i:after{content:"";border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff;margin-right:-2px;transform:scaleX(-1)}
+.ib{background:var(--s);border:1px solid var(--ln);width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+#sb{max-width:900px;margin:10px auto 0;display:none}#sb.on{display:block}
+#sb input{width:100%;background:var(--s);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;color:var(--tx);font:500 15px Tajawal;outline:none}
+#sb input:focus{border-color:var(--red)}
+main{max-width:900px;margin:0 auto;padding:16px 14px}
+.hero{position:relative;border-radius:20px;overflow:hidden;min-height:210px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;margin-bottom:22px;border:1px solid var(--ln)}
+.hero h1{font-size:26px;font-weight:800;line-height:1.3;max-width:80%}.hero p{color:#ddd;font-size:14px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0b0e 5%,transparent 70%)}
+.hero>*{position:relative;z-index:1}
+.cta{align-self:flex-start;background:var(--red);border:0;color:#fff;border-radius:12px;padding:11px 22px;font-weight:800;font-size:15px;display:flex;gap:8px;align-items:center}
+.cta svg{width:18px;height:18px;fill:#fff;stroke:none}
+.rh{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 12px}
+.rh h2{font-size:18px;font-weight:800;padding-right:10px;border-right:4px solid var(--red)}
+.rh button{background:none;border:0;color:var(--mu);font-size:13px}
+.hs{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;margin-bottom:14px;scrollbar-width:none;scroll-snap-type:x proximity}.hs::-webkit-scrollbar{display:none}
+.hs .c{flex:0 0 118px;scroll-snap-align:start}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px 12px;margin-bottom:20px}
+.c{background:none;border:0;text-align:right;display:block;width:100%}
+.t{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:2/3;display:grid;place-items:center;border:1px solid var(--ln);transition:transform .15s}
+.c[data-k=live] .t{aspect-ratio:1/1}
+.c:active .t{transform:scale(.96)}
+.t .l{font-size:36px;font-weight:800;opacity:.85}
+.t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c[data-k=live] .t img{object-fit:contain;padding:14px;background:#fff1}
+.c .n{margin-top:8px;font-size:13px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bd{position:absolute;top:8px;right:8px;background:var(--red);font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;z-index:1}
+.em{text-align:center;color:var(--mu);padding:60px 20px;line-height:1.9}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:rgba(14,14,18,.94);backdrop-filter:blur(14px);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;height:var(--nav);background:none;border:0;color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:700}
+nav button.on{color:var(--red)}
+#pl{position:fixed;inset:0;background:#000;z-index:30;display:flex;flex-direction:column}#pl[hidden]{display:none}
+.pb{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:#0e0e12}
+.pb span{flex:1;font-weight:800;font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pb .ib.f.on{color:var(--red)}.pb .ib.f.on svg{fill:var(--red)}
+.vw{position:relative;flex:1;min-height:0;background:#000;display:flex}
+video{width:100%;height:100%;background:#000}
+#ld,#er{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center;padding:30px;line-height:1.9;color:#ddd}
+#ld:before{content:"";width:42px;height:42px;border:4px solid #fff3;border-top-color:var(--red);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#eps{max-height:34vh;overflow:auto;background:#0e0e12;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+#eps button{background:var(--s2);border:1px solid var(--ln);border-radius:10px;padding:11px 6px;font-weight:700;font-size:13px}
+#eps button.on{background:var(--red);border-color:var(--red)}
+.adm .bx{background:var(--s);border:1px solid var(--ln);border-radius:16px;padding:16px;margin:0 0 14px}
+.adm label{display:block;margin:12px 0 5px;font-size:13px;color:var(--mu)}
+.adm input,.adm select,.adm textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:11px;font:14px Tajawal}
+.adm textarea{min-height:84px;direction:ltr}
+.btn{background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:800;font-size:14px;margin:12px 0 0 8px}.btn.g{background:var(--s2)}
+.row{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:10px;padding:9px 12px;margin:6px 0;font-size:14px}
+.row button{background:none;border:0;font-size:17px}
+.hint{color:var(--mu);font-size:13px;line-height:1.8;margin-top:10px}
 </style></head><body>
-<header><button id="back" hidden>→</button><span id="ttl">Dhouiher Tv</span><button id="inst" hidden title="تثبيت">⬇</button></header>
-<main id="m"></main>
-<div id="pl" hidden><div class="bar"><button onclick="stop()">إغلاق</button><span id="pt"></span></div><video id="v" controls playsinline autoplay></video><div id="eps"></div></div>
+<div id="sp"><b><i></i>Dhouiher Tv</b></div>
+<header><div class="hb"><div class="lg"><i></i><span id="ttl">Dhouiher Tv</span></div><div style="display:flex;gap:8px"><button class="ib" id="inst" hidden>⬇</button><button class="ib" id="sbt"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></button></div></div>
+<div id="sb"><input id="q" type="search" placeholder="ابحث عن قناة أو فيلم أو مسلسل..."></div></header>
+<main id="m"></main><nav id="nv"></nav>
+<div id="pl" hidden><div class="pb"><button class="ib" id="px"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button><span id="pt"></span><button class="ib f" id="pf"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+<div class="vw"><video id="v" controls playsinline autoplay></video><div id="ld" hidden></div><div id="er" hidden>تعذر تشغيل هذا الرابط.<br>تأكد من الاتصال أو جرّب لاحقًا.</div></div><div id="eps"></div></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let D={sections:[],items:[]},hls=null,dp=null;const admin=location.hash==='#admin';
-const ICON={live:'📡',movie:'🎬',series:'📺'};
+const IC={home:'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',live:'M2 7h20v13H2zM8 2l4 5 4-5',movie:'M3 3h18v18H3zM7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4',series:'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',fav:'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z'};
+const TABS=[['','home','الرئيسية'],['live','live','مباشر'],['movie','movie','أفلام'],['series','series','مسلسلات'],['fav','fav','المفضلة']];
+let D={sections:[],items:[]},hls=null,cur=null,fav=JSON.parse(localStorage.getItem('dtv_fav')||'[]');const admin=location.hash==='#admin';
+const kind=i=>(D.sections.find(s=>s.id===i.section)||{}).type||'movie';
 async function load(){try{D=await(await fetch('data.json',{cache:'no-cache'})).json()}catch(e){}
  if(admin){const d=localStorage.getItem('dtv_draft');if(d)D=JSON.parse(d)}
- addEventListener('hashchange',()=>location.reload());render()}
-function save(){localStorage.setItem('dtv_draft',JSON.stringify(D));render()}
-function render(){const h=location.hash,m=$('#m');$('#back').hidden=h===''||h==='#';$('#back').onclick=()=>{location.hash=''};
+ addEventListener('hashchange',()=>(location.hash==='#admin')!==admin?location.reload():render());
+ render();setTimeout(()=>{$('#sp').style.opacity=0;setTimeout(()=>$('#sp').remove(),400)},500)}
+function tile(i){const h=[...i.title].reduce((a,c)=>a+c.charCodeAt(0),0)%360,k=kind(i);
+ return `<button class="c" data-k="${k}" data-id="${esc(i.id)}"><div class="t" style="background:linear-gradient(145deg,hsl(${h} 55% 30%),hsl(${(h+40)%360} 55% 13%))">${k==='live'?'<span class="bd">مباشر</span>':''}<span class="l">${esc(i.title[0]||'')}</span>${i.logo?`<img src="${esc(i.logo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div><div class="n">${esc(i.title)}</div></button>`}
+function bind(m){m.querySelectorAll('.c').forEach(b=>b.onclick=()=>openItem(D.items.find(i=>i.id===b.dataset.id)));m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go})}
+function render(){const m=$('#m'),h=location.hash.slice(1),q=$('#q').value.trim().toLowerCase();m.className='';
  if(admin)return adminView(m);
- if(h.startsWith('#s/')){const s=D.sections.find(x=>x.id===h.slice(3));if(!s)return;$('#ttl').textContent=s.name;
-  const its=D.items.filter(i=>i.section===s.id);
-  m.innerHTML=its.length?'<div class="grid">'+its.map(i=>`<button class="it" data-id="${esc(i.id)}">${i.logo?`<img src="${esc(i.logo)}" alt="" onerror="this.outerHTML='<div class=ph>${ICON[s.type]}</div>'">`:`<div class="ph">${ICON[s.type]}</div>`}<span>${esc(i.title)}</span></button>`).join('')+'</div>':'<p class="hint">لا يوجد محتوى في هذا القسم بعد.</p>';
-  m.querySelectorAll('.it').forEach(b=>b.onclick=()=>open(D.items.find(i=>i.id===b.dataset.id)));return}
- $('#ttl').textContent='Dhouiher Tv';
- m.innerHTML='<h2>اختر القسم</h2>'+D.sections.map(s=>`<button class="card" data-s="${esc(s.id)}"><span>${ICON[s.type]||''} ${esc(s.name)}</span><span>‹</span></button>`).join('');
- m.querySelectorAll('.card').forEach(b=>b.onclick=()=>{location.hash='#s/'+b.dataset.s})}
-function open(i){$('#pl').hidden=false;$('#pt').textContent=i.title;const e=$('#eps');e.innerHTML='';
- if(i.episodes?.length){i.episodes.forEach((ep,k)=>{const b=document.createElement('button');b.textContent=ep.title;b.onclick=()=>{e.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');play(ep.url)};e.appendChild(b)});e.firstChild.click()}else play(i.url)}
-function play(u){const v=$('#v');if(hls){hls.destroy();hls=null}v.removeAttribute('src');
- if(/\.m3u8/i.test(u)&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(u);hls.attachMedia(v)}else v.src=u;v.play().catch(()=>{})}
-function stop(){const v=$('#v');v.pause();v.removeAttribute('src');if(hls){hls.destroy();hls=null}$('#pl').hidden=true}
-function adminView(m){$('#ttl').textContent='لوحة التحكم';const T={live:'قناة مباشرة',movie:'أفلام',series:'مسلسلات'};
- m.className='adm';m.innerHTML=`<div class="box"><b>1) الأقسام</b>${D.sections.map((s,k)=>`<div class="row"><span>${esc(s.name)} (${T[s.type]})</span><button data-ds="${k}">🗑</button></div>`).join('')}
+ $('#nv').innerHTML=TABS.map(t=>`<button data-go="${t[0]}" class="${h===t[0]?'on':''}"><svg viewBox="0 0 24 24"><path d="${IC[t[1]]}"/></svg>${t[2]}</button>`).join('');
+ $('#nv').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#q').value='';location.hash=b.dataset.go||'';render()});
+ if(q){const r=D.items.filter(i=>i.title.toLowerCase().includes(q));m.innerHTML=r.length?`<div class="gr">${r.map(tile).join('')}</div>`:'<div class="em">لا توجد نتائج لبحثك.</div>';return bind(m)}
+ if(h==='fav'){const r=D.items.filter(i=>fav.includes(i.id));m.innerHTML=r.length?`<div class="rh"><h2>المفضلة</h2></div><div class="gr">${r.map(tile).join('')}</div>`:'<div class="em">ما أضفت شيئًا للمفضلة بعد.<br>اضغط على القلب داخل المشغّل لإضافة أي محتوى.</div>';return bind(m)}
+ if(['live','movie','series'].includes(h)){const ss=D.sections.filter(s=>s.type===h);m.innerHTML=ss.map(s=>{const r=D.items.filter(i=>i.section===s.id);return r.length?`<div class="rh"><h2>${esc(s.name)}</h2></div><div class="gr">${r.map(tile).join('')}</div>`:''}).join('')||'<div class="em">لا يوجد محتوى هنا بعد.</div>';return bind(m)}
+ const f=D.items.find(i=>i.featured)||D.items.find(i=>kind(i)!=='live'&&i.logo)||D.items[0];
+ let o='';if(f)o+=`<div class="hero" style="background:linear-gradient(135deg,#5a0f15,#14141a)">${f.logo?`<img src="${esc(f.logo)}" alt="" onerror="this.remove()">`:''}<p>مختارات اليوم</p><h1>${esc(f.title)}</h1><button class="cta" id="hp"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>شاهد الآن</button></div>`;
+ o+=D.sections.map(s=>{const r=D.items.filter(i=>i.section===s.id);return r.length?`<div class="rh"><h2>${esc(s.name)}</h2><button data-go="${s.type}">عرض الكل</button></div><div class="hs">${r.map(tile).join('')}</div>`:''}).join('');
+ m.innerHTML=o||'<div class="em">لا يوجد محتوى بعد.</div>';bind(m);if(f)$('#hp').onclick=()=>openItem(f)}
+function openItem(i){cur=i;history.pushState({p:1},'');$('#pl').hidden=false;$('#pt').textContent=i.title;favUI();const e=$('#eps');e.innerHTML='';
+ if(i.episodes?.length){i.episodes.forEach(ep=>{const b=document.createElement('button');b.textContent=ep.title;b.onclick=()=>{e.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');play(ep.url)};e.appendChild(b)});e.firstChild.click()}else play(i.url)}
+function play(u){const v=$('#v'),ld=$('#ld'),er=$('#er');er.hidden=true;ld.hidden=false;if(hls){hls.destroy();hls=null}v.removeAttribute('src');
+ const bad=()=>{ld.hidden=true;er.hidden=false};
+ if(/\.m3u8/i.test(u)&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.on(Hls.Events.ERROR,(_,d)=>d.fatal&&bad());hls.loadSource(u);hls.attachMedia(v)}else v.src=u;
+ v.onplaying=()=>ld.hidden=true;v.onwaiting=()=>ld.hidden=false;v.onerror=bad;v.play().catch(()=>{})}
+function closeP(){const v=$('#v');v.pause();v.removeAttribute('src');if(hls){hls.destroy();hls=null}$('#pl').hidden=true;cur=null}
+$('#px').onclick=()=>history.state?.p?history.back():closeP();addEventListener('popstate',()=>{if(!$('#pl').hidden)closeP()});
+function favUI(){$('#pf').classList.toggle('on',!!cur&&fav.includes(cur.id))}
+$('#pf').onclick=()=>{if(!cur)return;fav=fav.includes(cur.id)?fav.filter(x=>x!==cur.id):[...fav,cur.id];localStorage.setItem('dtv_fav',JSON.stringify(fav));favUI()};
+$('#sbt').onclick=()=>{$('#sb').classList.toggle('on');if($('#sb').classList.contains('on'))$('#q').focus();else{$('#q').value='';render()}};
+$('#q').oninput=render;
+function save(){localStorage.setItem('dtv_draft',JSON.stringify(D));render()}
+function adminView(m){$('#ttl').textContent='لوحة التحكم';$('#nv').remove();$('#sbt').remove();const T={live:'قنوات مباشرة',movie:'أفلام',series:'مسلسلات'};
+ m.className='adm';m.innerHTML=`<div class="bx"><b>1) الأقسام</b>${D.sections.map((s,k)=>`<div class="row"><span>${esc(s.name)} (${T[s.type]})</span><button data-ds="${k}">🗑</button></div>`).join('')}
  <label>اسم قسم جديد</label><input id="sn"><label>النوع</label><select id="st"><option value="live">قنوات مباشرة</option><option value="movie">أفلام</option><option value="series">مسلسلات</option></select><button class="btn" id="as">إضافة القسم</button></div>
- <div class="box"><b>2) إضافة محتوى</b><label>القسم</label><select id="is">${D.sections.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select>
- <label>العنوان</label><input id="it"><label>رابط الشعار أو الصورة (اختياري)</label><input id="il" dir="ltr">
- <label>رابط البث أو الفيديو (m3u8 / mp4)</label><input id="iu" dir="ltr"><label>للمسلسلات: حلقة في كل سطر بالشكل: العنوان|الرابط</label><textarea id="ie"></textarea><button class="btn" id="ai">إضافة</button></div>
- <div class="box"><b>3) المحتوى الحالي</b>${D.items.map((i,k)=>`<div class="row"><span>${esc(i.title)}</span><button data-di="${k}">🗑</button></div>`).join('')||'<p class="hint">فارغ</p>'}</div>
- <div class="box"><button class="btn" id="dl">⬇ تحميل data.json</button><button class="btn g" id="rs">مسح المسودة</button>
- <p class="hint">بعد التعديل: حمّل data.json وارفعه فوق القديم في استضافتك، فيظهر التغيير عند الجميع. المسودة تُحفظ في هذا المتصفح فقط.</p></div>`;
+ <div class="bx"><b>2) إضافة محتوى</b><label>القسم</label><select id="is">${D.sections.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select>
+ <label>العنوان</label><input id="it"><label>رابط الشعار أو الصورة (اختياري)</label><input id="il" dir="ltr"><label>رابط البث أو الفيديو (m3u8 / mp4)</label><input id="iu" dir="ltr">
+ <label>للمسلسلات: حلقة في كل سطر بالشكل: العنوان|الرابط</label><textarea id="ie"></textarea><label><input type="checkbox" id="ifs" style="width:auto"> عرضه في واجهة الرئيسية</label><button class="btn" id="ai">إضافة</button></div>
+ <div class="bx"><b>3) المحتوى الحالي</b>${D.items.map((i,k)=>`<div class="row"><span>${esc(i.title)}</span><button data-di="${k}">🗑</button></div>`).join('')||'<p class="hint">فارغ</p>'}</div>
+ <div class="bx"><button class="btn" id="dl">⬇ تحميل data.json</button><button class="btn g" id="rs">مسح المسودة</button><p class="hint">بعد التعديل: حمّل data.json وارفعه فوق القديم في GitHub، فيظهر التغيير عند الجميع. المسودة تُحفظ في هذا المتصفح فقط.</p></div>`;
  m.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{D.sections.splice(+b.dataset.ds,1);save()});
  m.querySelectorAll('[data-di]').forEach(b=>b.onclick=()=>{D.items.splice(+b.dataset.di,1);save()});
  $('#as').onclick=()=>{const n=$('#sn').value.trim();if(!n)return;D.sections.push({id:'s'+Date.now(),name:n,type:$('#st').value});save()};
  $('#ai').onclick=()=>{const s=D.sections.find(x=>x.id===$('#is').value),t=$('#it').value.trim();if(!s||!t)return;
-  const o={id:''+Date.now(),section:s.id,title:t,logo:$('#il').value.trim()};
+  const o={id:''+Date.now(),section:s.id,title:t,logo:$('#il').value.trim()};if($('#ifs').checked){D.items.forEach(x=>delete x.featured);o.featured=true}
   if(s.type==='series')o.episodes=$('#ie').value.split('\n').map(l=>l.split('|')).filter(a=>a[1]).map(a=>({title:a[0].trim(),url:a[1].trim()}));else o.url=$('#iu').value.trim();
   D.items.push(o);save()};
  $('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='data.json';a.click()};
  $('#rs').onclick=()=>{localStorage.removeItem('dtv_draft');location.reload()}}
-let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#inst').hidden=false});
-$('#inst').onclick=()=>ip&&ip.prompt();
+let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#inst').hidden=false});$('#inst').onclick=()=>ip&&ip.prompt();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 load();
 </script></body></html>
